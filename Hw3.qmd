@@ -11,7 +11,48 @@ load("hw2_list.rda")
 ```
 
 1. 
+creating a column status in list data frames
+```{r}
+bp_list[[1]]$status <- character(20)
+bp_list[[2]]$status <- character(10)
+bp_list
+```
+
+2.
+using for and if/else to fill in status column for treatment
+```{r}
+for (i in 1:dim(bp_list[[1]])[1]) {
+    if(bp_list[[1]]$post_bp[i] <= 120) {
+    bp_list[[1]]$status[i] <- "optimal"
+  } else if(bp_list[[1]]$post_bp[i] <= 130) {
+    bp_list[[1]]$status[i] <- "borderline"
+  } else {
+   bp_list[[1]]$status[i] <- "high"
+  }
+}
+bp_list[[1]]
+```
+
+3.
+using for and if/else to fill in status column for placebo
+```{r}
+for (i in 1:dim(bp_list[[2]])[1]) {
+    if(bp_list[[2]]$post_bp[i] <= 120) {
+    bp_list[[2]]$status[i] <- "optimal"
+  } else if(bp_list[[2]]$post_bp[i] <= 130) {
+    bp_list[[2]]$status[i] <- "borderline"
+  } else {
+   bp_list[[2]]$status[i] <- "high"
+  }
+}
+bp_list[[2]]
+```
+
+#Function Writing
+
+1.
 
 ```{r}
 
 ```
+
