@@ -1,0 +1,17 @@
+---
+title: "Hw 3"
+format: html
+editor: visual
+---
+
+# Control Flow Practice
+Loading in list from hw2
+```{r}
+load("hw2_list.rda")
+```
+
+1. 
+
+```{r}
+
+```
