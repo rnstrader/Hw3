@@ -48,11 +48,31 @@ for (i in 1:dim(bp_list[[2]])[1]) {
 bp_list[[2]]
 ```
 
-#Function Writing
+# Function Writing
 
 1.
-
+Writing a function to calculate summary statistics of any list of two dataframes placebo and treatment
 ```{r}
+data_summary <- function(list, stat = "mean") {
+  my_fun <- get(stat)
+  treatment <- list[[1]]
+  placebo <- list[[2]]
+  tpre <- my_fun(treatment$pre)
+  tpost <- my_fun(treatment$post)
+  tdiff <- my_fun(treatment$diff)
+  ppre <- my_fun(placebo$pre)
+  ppost <- my_fun(placebo$post)
+  pdiff <- my_fun(placebo$diff)
+  result <- c(tpre, tpost, tdiff, ppre, ppost, pdiff)
+  names(result) <- c(paste("treatment_pre", stat), paste("treatment_post", stat), paste("treatment_diff", stat), paste("placebo_pre", stat), paste("placebo_post", stat), paste("placebo_diff", stat))
+  return(result)
+}
 
+#running function
+data_summary(bp_list)
+data_summary(bp_list, "var")
+data_summary(bp_list, "sd")
+data_summary(bp_list, "min")
+data_summary(bp_list, "max")
 ```
 
